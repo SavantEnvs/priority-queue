@@ -1,0 +1,15 @@
+# priority-queue in-process libFuzzer target (cargo-fuzz / libfuzzer-sys).
+# Harness ported unchanged from the original fork (fuzz/fuzz_targets/prio-queue-fuzz.rs).
+# origin: https://app.mayhem.security/mayhemheroes/priority-queue/prio-queue-fuzz/2
+project: savantenvs/priority-queue
+target: prio-queue-fuzz-buggy-mhh-run-2
+image: mayhemheroes/priority-queue:latest
+
+cmds:
+  - cmd: /mayhem/prio-queue-fuzz
+    libfuzzer: true
+
+# Benign seed corpus (spec §9): server-accumulated tar only — this is a backport target
+# (BACKPORT.md R9), no local seeds ship on the branch.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
